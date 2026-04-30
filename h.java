@@ -1,0 +1,48 @@
+import java.util.*;
+
+public class h {
+
+   
+    public static int atMostK(int[] nums, int k) {
+        int left = 0, count = 0, oddCount = 0;
+
+        for (int right = 0; right < nums.length; right++) {
+
+         
+            if (nums[right] % 2 != 0) {
+                oddCount++;
+            }
+
+            
+            while (oddCount > k) {
+                if (nums[left] % 2 != 0) {
+                    oddCount--;
+                }
+                left++;
+            }
+
+        
+            count += (right - left + 1);
+        }
+
+        return count;
+    }
+
+    public static int numberOfSubarrays(int[] nums, int k) {
+        return atMostK(nums, k) - atMostK(nums, k - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt();
+        int k = sc.nextInt();
+
+        int[] nums = new int[N];
+        for (int i = 0; i < N; i++) {
+            nums[i] = sc.nextInt();
+        }
+
+        System.out.println(numberOfSubarrays(nums, k));
+    }
+}
